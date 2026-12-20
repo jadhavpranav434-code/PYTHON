@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+    <head>
+        <title>DriveRent Login</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body class="login-page">
+        <div class="login-box"><div class="logo">🚗 DriveRent</div>
+        <h2>Vehicle Rental Management</h2>
+        <p class="muted">Admin / Shop Owner Login</p>
+        {% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}
+        <div class="alert {c}">{m}</div>
+        {% endfor %}{% endwith %}
+    <form method="post">
+        <label>Email</label>
+         <input type="email" name="email" required>
+        <label>Password</label>
+         <input type="password" name="password" required>
+        <button class="btn full">Login</button>
+    </form>
+    <div class="demo-box">
+        <b>Admin:</b> admin@gmail.com / admin123<br><b>Shop Owner:</b> owner@gmail.com / owner123
+    </div>
+</div>
+</body>
+</html>

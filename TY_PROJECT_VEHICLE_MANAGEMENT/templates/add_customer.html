@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Add Customer</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <nav>
+            <div class="brand">🚗 DriveRent</div>
+            <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/customers">Customers</a>
+            <a href="/rent">Rent</a>
+            <a href="/rentals">Rentals</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="/manage_users">Staff</a>{% endif %}
+            <a class="logout" href="/logout">Logout</a>
+        </div>
+        </nav>
+<div class="container narrow">
+    <div class="form-box">
+        <h1>Add Customer</h1><form method="post">
+            <label>Name</label><input name="name" required>
+            <label>Phone</label><input name="phone" required>
+            <label>Address</label><textarea name="address" rows="4"></textarea>
+            <button class="btn">Save Customer</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

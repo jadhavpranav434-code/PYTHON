@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Vehicles</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <nav>
+            <div class="brand">🚗 DriveRent</div><div class="nav-links">
+             <a href="/dashboard">Dashboard</a>
+             <a href="/vehicles">Vehicles</a>
+             <a href="/customers">Customers</a>
+             <a href="/rent">Rent</a>
+             <a href="/rentals">Rentals</a>
+             {% if session.get('role') == 'admin' %}
+             <a href="/manage_users">Staff</a>{% endif %}
+             <a class="logout" href="/logout">Logout</a>
+            </div></nav>
+            <div class="container"><div class="page-head">
+                <h1>Vehicle Management</h1>
+                <a class="btn" href="/add_vehicle">+ Add Vehicle</a>
+            </div>
+            {% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}
+            <div class="alert {{c}}">{{m}}</div>
+            {% endfor %}{% endwith %}
+            <div class="table-box">
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Vehicle</th>
+                        <th>Category</th>
+                        <th>Model</th>
+                        <th>Number</th>
+                        <th>Price/Day</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    {% for v in vehicles %}
+                    <tr>
+                        <td>{{v.id}}</td>
+                        <td>{{v.name}}</td>
+                        <td>{{v.category}}</td>
+                        <td>{{v.model}}</td>
+                        <td>{{v.number}}</td>
+                        <td>₹{{"%.2f"|format(v.price)}}</td>
+                        <td><span class="status {{v.status|lower}}">{{v.status}}</span></td>
+                        <td>{% if session.get('role')=='admin' %}
+<a class="danger-link" href="/delete_vehicle/{{v.id}}" onclick="return confirm('Delete vehicle?')">Delete</a>{% else %}—{% endif %}</td></tr>
+{% else %}
+<tr>
+    <td colspan="8">No vehicles found.</td>
+    </tr>{% endfor %}
+</table>
+</div>
+</div>
+</body>
+</html>

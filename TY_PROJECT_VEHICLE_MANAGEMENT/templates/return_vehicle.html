@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Return Vehicle</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <nav>
+            <div class="brand">🚗 DriveRent</div><div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/customers">Customers</a>
+            <a href="/rent">Rent</a>
+            <a href="/rentals">Rentals</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="/manage_users">Staff</a>{% endif %}
+            <a class="logout" href="/logout">Logout</a>
+            </div>
+        </nav>
+        <div class="container narrow"><div class="form-box">
+            <h1>Return Vehicle</h1>
+            <p><b>Vehicle:</b> {{rental.vehicle_name}}</p>
+            <p><b>Number:</b> {{rental.vehicle_number}}</p>
+            <p><b>Days:</b> {{rental.days}}</p>
+            <p><b>Total:</b> ₹{{"%.2f"|format(rental.total_amount or 0)}}</p>
+        <form method="post">
+            <button class="btn">Confirm Return</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

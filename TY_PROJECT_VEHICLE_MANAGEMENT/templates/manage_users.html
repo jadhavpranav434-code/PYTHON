@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Manage Staff</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <nav>
+            <div class="brand">🚗 DriveRent</div><div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/customers">Customers</a>
+            <a href="/rent">Rent</a>
+            <a href="/rentals">Rentals</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="/manage_users">Staff</a>
+            {% endif %}
+            <a class="logout" href="/logout">Logout</a>
+           </div>
+        </nav>
+        <div class="container">
+            <h1>Manage Shop Owners</h1>
+            {% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}
+            <div class="alert {{c}}">{{m}}</div>
+            {% endfor %}{% endwith %}
+        <div class="form-box">
+            <h2>Create Shop Owner Account</h2>
+            <form method="post">
+                <label>Name</label>
+                  <input name="name" required>
+                <label>Email</label>
+                  <input type="email" name="email" required>
+                <label>Password</label>
+                  <input type="password" name="password" required>
+                <button class="btn">Create Account</button>
+            </form>
+        </div><br>
+        <div class="table-box">
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                </tr>
+                {% for u in users %}
+                <tr>
+                    <td>{{u.id}}</td>
+                    <td>{{u.name}}</td>
+                    <td>{{u.email}}</td>
+                    <td>{{u.role|upper}}</td>
+                    <td>{% if u.role=='owner' %}
+                        <a class="danger-link" href="/delete_user/{{u.id}}">Delete</a>
+                        {% else %}Protected{% endif %}
+                    </td>
+                </tr>{% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>

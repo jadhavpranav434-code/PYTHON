@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Dashboard</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <nav>
+            <div class="brand">🚗 DriveRent</div><div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/customers">Customers</a>
+            <a href="/rent">Rent</a>
+            <a href="/rentals">Rentals</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="/manage_users">Staff</a>
+            {% endif %}
+            <a class="logout" href="/logout">Logout</a>
+            </div>
+        </nav>
+            <div class="container">
+                <h1>Welcome, {{session.get('user_name')}}</h1>
+                <p class="muted">{{session.get('role')|upper}} Dashboard</p>
+                {% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}
+                <div class="alert {{c}}">{{m}}</div>{% endfor %}{% endwith %}
+                <div class="cards"><div class="card">🚗<h3>Total Vehicles</h3>
+                    <strong>{{total_vehicles}}</strong>
+                </div>
+                <div class="card">✅<h3>Available</h3>
+                    <strong>{{available}}</strong>
+                </div>
+                <div class="card">🔑<h3>Rented</h3>
+                    <strong>{{rented}}</strong>
+                </div>
+                <div class="card">👤<h3>Customers</h3>
+                    <strong>{{customers}}</strong>
+                </div><div class="card">📋<h3>Rentals</h3>
+                    <strong>{{rentals}}</strong>
+                </div>
+            </div>
+<h2>Quick Actions</h2><div class="actions"><a class="action" href="/add_vehicle">➕ Add Vehicle</a><a class="action" href="/add_customer">👤 Add Customer</a><a class="action" href="/rent">🔑 Rent Vehicle</a><a class="action" href="/rentals">📋 Rental Records</a>
+{% if session.get('role')=='admin' %}<a class="action" href="/manage_users">🛠 Manage Staff</a>{% endif %}</div></div></body></html>

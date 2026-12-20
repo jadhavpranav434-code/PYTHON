@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Customers</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <nav>
+            <div class="brand">🚗 DriveRent</div><div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/customers">Customers</a>
+            <a href="/rent">Rent</a>
+            <a href="/rentals">Rentals</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="/manage_users">Staff</a>{% endif %}
+            <a class="logout" href="/logout">Logout</a>
+            </div>
+        </nav>
+            <div class="container"><div class="page-head">
+                <h1>Customers</h1>
+                <a class="btn" href="/add_customer">+ Add Customer</a>
+            </div>
+            {% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}
+            <div class="alert {{c}}">{{m}}</div>{% endfor %}{% endwith %}
+            <div class="table-box">
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Action</th>
+                    </tr>
+                    {% for c in customers %}
+                    <tr>
+                        <td>{{c.id}}</td>
+                        <td>{{c.name}}</td>
+                        <td>{{c.phone}}</td>
+                        <td>{{c.address}}</td>
+                        <td>{% if session.get('role')=='admin' %}
+                            <a class="danger-link" href="/delete_customer/{{c.id}}">Delete</a>
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </body>
+    </html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Rental Records</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <nav>
+            <div class="brand">🚗 DriveRent</div><div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/customers">Customers</a>
+            <a href="/rent">Rent</a>
+            <a href="/rentals">Rentals</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="/manage_users">Staff</a>{% endif %}
+            <a class="logout" href="/logout">Logout</a>
+           </div>
+        </nav>
+           <div class="container">
+            <h1>Rental Records</h1>
+            {% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}
+           <div class="alert {{c}}">{{m}}</div>
+           {% endfor %}{% endwith %}
+           <div class="table-box">
+             <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Vehicle</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Days</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                {% for r in rentals %}
+                <tr>
+                    <td>{{r.id}}</td>
+                    <td>{{r.customer_name}}<br>{{r.phone}}</td>
+                    <td>{{r.vehicle_name}}<br>{{r.vehicle_number}}</td>
+                    <td>{{r.start_date}}</td>
+                    <td>{{r.end_date or '—'}}</td>
+                    <td>{{r.days}}</td>
+                    <td>₹{{"%.2f"|format(r.total_amount or 0)}}</td>
+                    <td><span class="status {{r.status|lower}}">{{r.status}}</span></td>
+                    <td>{% if r.status=='Rented' %}<a class="btn-small" href="/return_vehicle/{{r.id}}">Return</a>
+                        {% else %}—{% endif %}
+                    </td>
+                </tr>{% else %}
+                <tr>
+                    <td colspan="9">No rental records.</td>
+                </tr>{% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>

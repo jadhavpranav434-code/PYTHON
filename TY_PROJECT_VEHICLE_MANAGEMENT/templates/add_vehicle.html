@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Add Vehicle</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <nav>
+            <div class="brand">🚗 DriveRent</div><div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/customers">Customers</a>
+            <a href="/rent">Rent</a>
+            <a href="/rentals">Rentals</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="/manage_users">Staff</a>{% endif %}
+            <a class="logout" href="/logout">Logout</a>
+            </div>
+        </nav>
+    <div class="container narrow"><div class="form-box">
+    <h1>Add Vehicle</h1>
+    <form method="post">
+        <label>Vehicle Name</label>
+        <input name="name" placeholder="Honda City" required>
+        <label>Category</label>
+        <select name="category">
+            <option>Car</option>
+            <option>Bike</option>
+            <option>SUV</option>
+            <option>Van</option>
+            <option>Other</option>
+        </select>
+       <label>Model</label>
+        <input name="model" required>
+       <label>Vehicle Number</label>
+        <input name="number" placeholder="MH12AB1234" required>
+      <label>Rent Price Per Day (₹)</label>
+      <input type="number" step="0.01" name="price" required>,
+      <button class="btn">Save Vehicle</button>
+    </form>
+</div>
+</div>
+</body>
+</html>

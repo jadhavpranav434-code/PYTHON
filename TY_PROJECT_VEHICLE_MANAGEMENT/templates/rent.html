@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Rent Vehicle</title>
+        <link rel="stylesheet" href="/static/style.css">
+    </head>
+    <body>
+        <nav>
+            <div class="brand">🚗 DriveRent</div><div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/vehicles">Vehicles</a>
+            <a href="/customers">Customers</a>
+            <a href="/rent">Rent</a>
+            <a href="/rentals">Rentals</a>
+            {% if session.get('role') == 'admin' %}
+            <a href="/manage_users">Staff</a>
+            {% endif %}
+           <a class="logout" href="/logout">Logout</a>
+           </div>
+        </nav>
+        <div class="container narrow"><div class="form-box"><h1>Rent Vehicle</h1>
+       {% with messages=get_flashed_messages(with_categories=true) %}{% for c,m in messages %}
+       <div class="alert {{c}}">{{m}}</div>{% endfor %}{% endwith %}
+    <form method="post">
+        <label>Customer</label>
+        <select name="customer_id" required>{% for c in customers %}
+            <option value="{{c.id}}">{{c.name}} - {{c.phone}}</option>
+            {% endfor %}
+        </select>
+       <label>Available Vehicle</label>
+       <select name="vehicle_id" required>{% for v in vehicles %}
+        <option value="{{v.id}}">{{v.name}} ({{v.number}}) - ₹{{v.price}}/day</option>
+        {% endfor %}
+       </select>
+       <label>Number of Days</label>
+       <input type="number" name="days" min="1" value="1" required>
+       <button class="btn">Confirm Rental</button>
+    </form>
+</div>
+</div>
+</body>
+</html>
