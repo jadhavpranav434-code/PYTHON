@@ -1,3 +1,4 @@
+#COUNT TAX ON SALARY
 sal=float(input("enter salary"))
 if sal<250000:
          tax=0
